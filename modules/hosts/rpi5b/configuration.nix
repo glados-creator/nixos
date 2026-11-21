@@ -6,7 +6,7 @@
 {
   # Built with nixos-raspberrypi's nixosSystem (vendor kernel, own nixpkgs).
   flake.nixosConfigurations.rpi5b = inputs.nixos-raspberrypi.lib.nixosSystem {
-    specialArgs = { inherit inputs; };
+    specialArgs = { inherit (inputs) nixos-raspberrypi; };
     modules = [
       self.nixosModules.rpi5bConfig
     ];
@@ -22,7 +22,7 @@
     {
       imports = [
         self.nixosModules.profile-minimal-rpi
-        self.nixosModules.rpi5Disko
+        self.nixosModules.rpi5bDisko
         self.nixosModules.tv
         self.nixosModules.k3s
         self.nixosModules.k3s-rpi5b-server

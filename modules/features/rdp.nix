@@ -28,6 +28,9 @@
         moonlight-qt # GameStream client
         localsend # LAN file transfer
         rustdesk # Remote desktop client
+
+        wayvnc
+        x11vnc
       ];
 
       # ============================================================
@@ -64,7 +67,23 @@
         enable = true;
         # xrdp launches an X11 session. For Plasma, use "startplasma-x11".
         # (Plasma Wayland cannot be driven by xrdp directly.)
-        defaultWindowManager = "startplasma-x11";
+        defaultWindowManager = "${pkgs.writeScript "xrdp-plasma-fix" ''
+    #!${pkgs.bash}/bin/bash
+
+    # 1. Propagate display variables to the systemd user session (for kglobalaccel)
+    systemctl --user set-environment DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY"
+
+    # 2. Pre-start kglobalaccel to bypass D-Bus activation timeout
+    systemctl --user reset-failed plasma-kglobalaccel.service 2>/dev/null || true
+    systemctl --user start plasma-kglobalaccel.service
+    sleep 1
+
+    # 3. Clear any stale D-Bus address
+    unset DBUS_SESSION_BUS_ADDRESS
+
+    # 4. Launch Plasma X11 using the recommended D-Bus wrapper
+    exec ${pkgs.plasma-workspace}/libexec/plasma-dbus-run-session-if-needed startplasma-x11
+  ''}";
         openFirewall = true;
       };
 
