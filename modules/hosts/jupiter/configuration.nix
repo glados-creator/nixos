@@ -70,7 +70,7 @@
           "systemd-journal"
           "podman"
           "kvm"
-          "libvirt" 
+          "libvirt"
           "libvirtd"
           "ceph"
         ];
