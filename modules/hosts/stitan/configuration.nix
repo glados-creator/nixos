@@ -65,6 +65,7 @@
           "kvm"
           "libvirt"
           "libvirtd"
+          "dialout"
           "ceph"
         ];
       };

@@ -75,6 +75,7 @@
           "libvirt"
           "libvirtd"
           "ceph"
+          "dialout"
         ];
       };
 
@@ -90,6 +91,7 @@
           "render"
           "networkmanager"
           "pipewire"
+          "dialout"
         ];
       };
     };
